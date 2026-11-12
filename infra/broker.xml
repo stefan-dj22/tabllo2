@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration xmlns="urn:activemq">
+ <core xmlns="urn:activemq:core">
+  <name>tabllo</name>
+  <persistence-enabled>false</persistence-enabled>
+  <acceptors>
+   <acceptor name="core">tcp://0.0.0.0:61616?protocols=CORE</acceptor>
+   <acceptor name="stomp">tcp://0.0.0.0:61613?protocols=STOMP;multicastPrefix=/topic/</acceptor>
+  </acceptors>
+  <security-settings>
+   <security-setting match="#">
+    <permission type="createNonDurableQueue" roles="amq"/>
+    <permission type="deleteNonDurableQueue" roles="amq"/>
+    <permission type="createAddress" roles="amq"/>
+    <permission type="deleteAddress" roles="amq"/>
+    <permission type="send" roles="amq"/>
+    <permission type="consume" roles="amq"/>
+    <permission type="browse" roles="amq"/>
+    <permission type="manage" roles="amq"/>
+   </security-setting>
+  </security-settings>
+  <address-settings>
+   <address-setting match="#">
+    <auto-create-queues>true</auto-create-queues>
+    <auto-create-addresses>true</auto-create-addresses>
+    <default-address-routing-type>MULTICAST</default-address-routing-type>
+    <default-queue-routing-type>MULTICAST</default-queue-routing-type>
+   </address-setting>
+  </address-settings>
+ </core>
+</configuration>

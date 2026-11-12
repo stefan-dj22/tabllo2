@@ -1,0 +1,49 @@
+name: tabllo
+services:
+  db:
+    image: postgres:17.6-alpine
+    environment:
+      POSTGRES_DB: tabllo
+      POSTGRES_USER: tabllo
+      POSTGRES_PASSWORD: tabllo
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tabllo -d tabllo"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  broker:
+    image: apache/activemq-artemis:2.40.0-alpine
+    environment:
+      ARTEMIS_USER: tabllo
+      ARTEMIS_PASSWORD: tabllo
+      ANONYMOUS_LOGIN: "false"
+    volumes:
+      - ./infra/broker.xml:/var/lib/artemis-instance/etc-override/broker.xml:ro
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/activemq-artemis/bin/artemis check node --url tcp://localhost:61616 --user tabllo --password tabllo"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+  backend:
+    build: ./backend
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/tabllo
+      BROKER_HOST: broker
+    depends_on:
+      db: {condition: service_healthy}
+      broker: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      backend: {condition: service_healthy}
+volumes:
+  postgres-data:
