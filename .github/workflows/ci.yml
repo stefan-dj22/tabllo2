@@ -1,0 +1,39 @@
+name: Verify Tabllo
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.20.0'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: mvn -B -f backend/pom.xml verify
+      - run: npm ci && npm test && npm run build
+        working-directory: frontend
+      - run: docker compose up --build -d --wait
+      - run: npx playwright install --with-deps chromium && npm run test:e2e
+        working-directory: frontend
+      - name: Verify SQL restore and persistence
+        shell: pwsh
+        run: |
+          ./scripts/verify-restore.ps1
+          ./scripts/verify-persistence.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-reports
+          path: |
+            backend/target/surefire-reports
+            backend/target/failsafe-reports
+            frontend/playwright-report
+            frontend/test-results
+      - if: always()
+        run: docker compose logs && docker compose down -v

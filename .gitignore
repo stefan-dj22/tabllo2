@@ -8,3 +8,4 @@
 *.log
 .idea/
 .vscode/
+tabllo-backup*.sql
