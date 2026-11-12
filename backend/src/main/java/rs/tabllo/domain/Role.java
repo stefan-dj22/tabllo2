@@ -1,2 +1,6 @@
 package rs.tabllo.domain;
-public enum Role { CREATOR, MEMBER }
+
+public enum Role {
+  CREATOR,
+  MEMBER
+}
