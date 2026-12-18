@@ -17,6 +17,16 @@ Otvorite **http://localhost:8080**. Prvi build preuzima zavisnosti i može potra
 Zaustavljanje bez gubitka podataka: `docker compose down`.
 PostgreSQL čuva stanje u volumenu `tabllo_postgres-data`.
 
+### Pokretanje i zaustavljanje pomoću skripti
+
+Za lakše pokretanje i zaustavljanje aplikacije dostupne su `start` i `stop` skripte u folderu `scripts/docker`.
+
+Skripte postoje u dve varijante:
+- `.bat` – za Windows.
+- `.sh` – za Linux.
+
+Za lakši pristup i dalju kastomizaciju, skripte se mogu kopirati direktno u root folder projekta.
+
 ## Demo nalozi
 
 Lozinka za sve naloge: **Tabllo123!**

@@ -9,3 +9,7 @@
 .idea/
 .vscode/
 tabllo-backup*.sql
+# Local convenience scripts (not tracked in Git)
+# Used to start and stop the application locally
+/start.*
+/stop.*
